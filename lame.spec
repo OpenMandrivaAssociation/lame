@@ -20,7 +20,7 @@ Summary:		LAME Ain't an MP3 Encoder
 Name:		lame
 Version:		4.0
 Release:		1
-License:		LGPLv2
+License:		LGPL-2.0-or-later
 Group:		Sound
 Url:		https://lame.sourceforge.net
 # (tpg) https://github.com/rbrito/lame.git - Archived
