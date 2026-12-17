@@ -67,6 +67,7 @@ which uses LAME.
 %{_bindir}/%{name}
 %{_bindir}/mp3rtp
 %doc %{_mandir}/man1/%{name}.1*
+%doc %{_mandir}/man1/mp3rtp.1*
 
 #-----------------------------------------------------------------------------
 
