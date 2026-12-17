@@ -134,7 +134,7 @@ FCFLAGS="$CFLAGS" \
 LDFLAGS="%{build_ldflags} -fprofile-generate" \
 %configure \
 %if %{with expopt}
-	--enable-expopt=full \
+	--enable-expopt=yes \
 %endif
 	--enable-dynamic-frontends \
 	--enable-mp3rtp
@@ -163,7 +163,7 @@ LDFLAGS="%{build_ldflags} -fprofile-use=$PROFDATA" \
 %endif
 %configure \
 %if %{with expopt}
-	--enable-expopt=full \
+	--enable-expopt=yes \
 %endif
 	--enable-dynamic-frontends \
 	--enable-mp3rtp
