@@ -18,7 +18,7 @@
 
 Summary:		LAME Ain't an MP3 Encoder
 Name:		lame
-Version:		4.0
+Version:		4.1
 Release:		1
 License:		LGPL-2.0-or-later
 Group:		Sound
@@ -27,13 +27,6 @@ Url:		https://lame.sourceforge.net
 Source0:	https://downloads.sourceforge.net/project/lame/lame/%{version}/%{name}-%{version}.tar.gz
 # (tpg) patches from debian
 Patch3:		07-field-width-fix.patch
-Patch7:		msse.patch
-# LAME 4.0: frontend still treated UTF-8 ID3 tags as UCS-2 (library API is char*)
-Patch8:		fix-incompatible-pointer-types.patch
-# Export hip_finish_pinfo missing from libmp3lame.sym (dynamic frontend link)
-Patch10:	export-new-symbols.patch
-# Let's give it a performance boost...
-Patch12:	http://tmkk.undo.jp/lame/lame-3.100-sse-20171014.diff
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	slibtool
@@ -41,11 +34,7 @@ BuildRequires:	make
 %if %{with pgo}
 BuildRequires:	llvm
 %endif
-%ifarch %{ix86} %{x86_64}
-BuildRequires:		nasm
-%endif
 BuildRequires:		gettext-devel
-BuildRequires:		pkgconfig(gtk+-2.0)
 BuildRequires:		pkgconfig(libmpg123)
 BuildRequires:		pkgconfig(ncurses)
 BuildRequires:		pkgconfig(x11)
@@ -144,15 +133,11 @@ FFLAGS="$CFLAGS" \
 FCFLAGS="$CFLAGS" \
 LDFLAGS="%{build_ldflags} -fprofile-generate" \
 %configure \
-%ifarch %{ix86} %{x86_64}
-	--enable-nasm \
-%endif
 %if %{with expopt}
 	--enable-expopt=full \
 %endif
 	--enable-dynamic-frontends \
-	--enable-mp3rtp \
-	--disable-gtktest
+	--enable-mp3rtp
 
 # The bundled libtool is extremely broken...
 rm -f libtool
@@ -177,15 +162,11 @@ CXXFLAGS="%{optflags} -fprofile-use=$PROFDATA" \
 LDFLAGS="%{build_ldflags} -fprofile-use=$PROFDATA" \
 %endif
 %configure \
-%ifarch %{ix86} %{x86_64}
-	--enable-nasm \
-%endif
 %if %{with expopt}
 	--enable-expopt=full \
 %endif
 	--enable-dynamic-frontends \
-	--enable-mp3rtp \
-	--disable-gtktest
+	--enable-mp3rtp
 
 # The bundled libtool is extremely broken...
 rm -f libtool
